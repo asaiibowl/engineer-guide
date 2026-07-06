@@ -1,0 +1,14 @@
+{
+  "version": "1",
+  "appliedTeam": "generalist",
+  "appliedAt": "2026-07-06T15:26:22.258Z",
+  "placedFiles": [
+    "D:\\_AppDev\\16_EngineerGuide\\.claude\\agents\\architect.md",
+    "D:\\_AppDev\\16_EngineerGuide\\.claude\\agents\\builder.md",
+    "D:\\_AppDev\\16_EngineerGuide\\.claude\\agents\\qa-reviewer.md",
+    "D:\\_AppDev\\16_EngineerGuide\\.claude\\agents\\scope-planner.md",
+    "D:\\_AppDev\\16_EngineerGuide\\.claude\\agents\\shipper.md",
+    "D:\\_AppDev\\16_EngineerGuide\\.claude\\active-team.md"
+  ],
+  "agentTeamsFlagSet": false
+}
