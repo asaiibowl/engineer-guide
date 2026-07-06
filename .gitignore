@@ -1,0 +1,6 @@
+site/
+__pycache__/
+.cache/
+*.py[cod]
+*.pyo
+.env

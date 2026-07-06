@@ -1,0 +1,56 @@
+site_name: ミックス・マスタリング実践マニュアル
+site_url: https://asaiibowl.github.io/engineer-guide/
+
+theme:
+  name: material
+  language: ja
+  palette:
+    - scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: ダークモードに切り替え
+    - scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: ライトモードに切り替え
+  features:
+    - navigation.sections
+    - navigation.footer
+    - navigation.top
+    - search.highlight
+    - content.code.copy
+
+plugins:
+  - search:
+      lang: ja
+
+markdown_extensions:
+  - tables
+  - admonition
+  - pymdownx.superfences
+
+nav:
+  - ホーム: README.md
+  - ミキシング編:
+    - 00 ミックスとは何か: mixing/00-intro.md
+    - 01 ヘッドホンミックス環境: mixing/01-environment.md
+    - 02 準備とゲインステージング: mixing/02-preparation.md
+    - 03 ボーカルエディット: mixing/03-vocal-editing.md
+    - 04 ボーカルミックス: mixing/04-vocal-mixing.md
+    - 05 ドラム・リズム: mixing/05-drums.md
+    - 06 ベースと低域管理: mixing/06-bass-lowend.md
+    - 07 ギター: mixing/07-guitars.md
+    - 08 音数の多いアレンジの整理術: mixing/08-synths-density.md
+    - 09 空間系設計: mixing/09-space.md
+    - 10 オートメーションと仕上げ: mixing/10-automation.md
+    - 11 バス処理と2mix書き出し: mixing/11-bus-2mix.md
+    - 12 チェックリスト: mixing/12-checklist.md
+  - マスタリング編:
+    - 00 マスタリングとは何か: mastering/00-intro.md
+    - 01 準備と受け入れ基準: mastering/01-preparation.md
+    - 02 EQとダイナミクス: mastering/02-eq-dynamics.md
+    - 03 サチュレーションとステレオイメージ: mastering/03-saturation-stereo.md
+    - 04 リミッティングとラウドネス: mastering/04-limiting-loudness.md
+    - 05 メータリングとリファレンス比較: mastering/05-metering-reference.md
+    - 06 書き出し仕様: mastering/06-export.md
+    - 07 チェックリスト: mastering/07-checklist.md
