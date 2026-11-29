@@ -1,0 +1,259 @@
+{
+  "version": 1,
+  "phases": [
+    {
+      "id": "mix",
+      "title": "1. 各曲ミックス",
+      "scope": "song",
+      "description": "1曲ずつ、準備から2mix書き出しまで。",
+      "stages": [
+        {
+          "id": "mix-prep",
+          "title": "準備",
+          "items": [
+            { "id": "mix-monitor-setup", "title": "ヘッドホン補正とモニター環境を整える", "summary": "補正プラグインを Main の最後に挿し、書き出し前に必ずオフにする運用を決めた", "ref": "mixing/01-environment.md#mix-monitor-setup" },
+            { "id": "mix-session", "title": "ミックス用のセットを作る", "summary": "別名保存し、ソフトシンセを Bounce Track in Place でオーディオ化した", "ref": "mixing/02-preparation.md#mix-session" },
+            { "id": "mix-organize", "title": "トラックを整理する", "summary": "命名・色分け・グループ化が終わり、不要トラックを消した", "ref": "mixing/02-preparation.md#mix-organize" },
+            { "id": "mix-gain-staging", "title": "ゲインステージング", "summary": "各トラックの平均レベルを揃え、どこもクリップしていない", "ref": "mixing/02-preparation.md#mix-gain-staging" },
+            { "id": "mix-reference", "title": "リファレンス曲を設置する", "summary": "Ext. Out 直結で置き、LUFS Meter Pro で音量を揃えて切り替えられる", "ref": "mixing/02-preparation.md#mix-reference" }
+          ]
+        },
+        {
+          "id": "mix-vocal-edit",
+          "title": "ボーカルエディット",
+          "items": [
+            { "id": "mix-vox-comp", "title": "コンピング（テイク選び）", "summary": "フレーズごとにベストテイクを選び、つなぎ目にフェードを入れた", "ref": "mixing/03-vocal-editing.md#mix-vox-comp" },
+            { "id": "mix-vox-timing", "title": "タイミング編集", "summary": "メイン・ダブル・ハモリの頭と語尾が揃っている", "ref": "mixing/03-vocal-editing.md#mix-vox-timing" },
+            { "id": "mix-vox-pitch", "title": "ピッチ補正（PitchEditor）", "summary": "PitchEditor で補正し、書き出したファイルを元の位置に戻した", "ref": "mixing/03-vocal-editing.md#mix-vox-pitch" },
+            { "id": "mix-vox-cleanup", "title": "ノイズ・ブレスの処理", "summary": "リップノイズ・クリック・不要なブレスをクリップ単位で処理した", "ref": "mixing/03-vocal-editing.md#mix-vox-cleanup" },
+            { "id": "mix-vox-edit-check", "title": "エディット済みボーカルを確認する", "summary": "ボーカルだけを通しで聴いて、ピッチ・タイミング・ノイズの事故がゼロ", "ref": "mixing/03-vocal-editing.md#mix-vox-edit-check" }
+          ]
+        },
+        {
+          "id": "mix-balance",
+          "title": "ラフバランス",
+          "items": [
+            { "id": "mix-rough-balance", "title": "フェーダーとパンだけでバランスを取る", "summary": "プラグインなしで、主役が分かる状態まで作った", "ref": "mixing/02-preparation.md#mix-rough-balance" },
+            { "id": "mix-plan", "title": "ミックスプランを書く", "summary": "主役・セクションごとの展開・目指す音の方向性をメモした", "ref": "mixing/02-preparation.md#mix-plan" }
+          ]
+        },
+        {
+          "id": "mix-vocal",
+          "title": "ボーカル処理",
+          "items": [
+            { "id": "mix-vox-eq-clean", "title": "掃除の EQ", "summary": "ハイパスとこもり・刺さりのカットを、明確に不快な所だけ入れた", "ref": "mixing/04-vocal-mixing.md#mix-vox-eq-clean" },
+            { "id": "mix-vox-compression", "title": "2段コンプ", "summary": "1段目で大きな凸凹、2段目で細かな凸凹をならし、距離感が一定", "ref": "mixing/04-vocal-mixing.md#mix-vox-compression" },
+            { "id": "mix-vox-deess", "title": "ディエッサー（DeEsser Pro）", "summary": "サ行が痛くなく、舌足らずにもなっていない", "ref": "mixing/04-vocal-mixing.md#mix-vox-deess" },
+            { "id": "mix-vox-resonance", "title": "共鳴の抑制（Dynamic De-Resonance）", "summary": "耳に刺さる共鳴だけを、気にならない最小量で抑えた", "ref": "mixing/04-vocal-mixing.md#mix-vox-resonance" },
+            { "id": "mix-vox-saturation", "title": "サチュレーション", "summary": "音量を揃えて比べ、外すと寂しい程度の倍音を足した", "ref": "mixing/04-vocal-mixing.md#mix-vox-saturation" },
+            { "id": "mix-vox-tone-eq", "title": "味付けの EQ", "summary": "リファレンスと比べて足りない空気感・抜けを +3dB 以内で足した", "ref": "mixing/04-vocal-mixing.md#mix-vox-tone-eq" },
+            { "id": "mix-vox-doubles", "title": "ダブル・ハモリの処理と配置", "summary": "メインの後ろに整列し、左右に配置してモノでも崩れない", "ref": "mixing/04-vocal-mixing.md#mix-vox-doubles" }
+          ]
+        },
+        {
+          "id": "mix-drums",
+          "title": "ドラム",
+          "items": [
+            { "id": "mix-drum-kick", "title": "キック", "summary": "胴鳴りとアタックの帯域が決まり、不要な低域・中域を整理した", "ref": "mixing/05-drums.md#mix-drum-kick" },
+            { "id": "mix-drum-snare", "title": "スネア・クラップ", "summary": "芯と抜けが出て、ボーカルと帯域がぶつかっていない", "ref": "mixing/05-drums.md#mix-drum-snare" },
+            { "id": "mix-drum-hats", "title": "ハイハット・パーカッション", "summary": "ハイパスで低域を掃除し、耳に痛くない", "ref": "mixing/05-drums.md#mix-drum-hats" },
+            { "id": "mix-drum-bus", "title": "ドラムバス（Drum Buss・パラレル・Clipper Pro）", "summary": "ドラム全体がまとまり、パンチが残っている", "ref": "mixing/05-drums.md#mix-drum-bus" },
+            { "id": "mix-drum-sidechain", "title": "サイドチェーン", "summary": "キックが鳴る瞬間だけベース等が引き、低域が濁らない", "ref": "mixing/05-drums.md#mix-drum-sidechain" }
+          ]
+        },
+        {
+          "id": "mix-low",
+          "title": "ベース・低域",
+          "items": [
+            { "id": "mix-low-split", "title": "キックとベースを住み分ける", "summary": "どちらが一番下を担当するか決め、ぶつかる帯域を譲らせた", "ref": "mixing/06-bass-lowend.md#mix-low-split" },
+            { "id": "mix-bass-chain", "title": "ベースの処理チェーン", "summary": "音量が一定で、小さいスピーカーでも音程が追える", "ref": "mixing/06-bass-lowend.md#mix-bass-chain" },
+            { "id": "mix-low-check", "title": "低域の量を確認する", "summary": "リファレンスと音量を揃えて比べ、低域の量が同等", "ref": "mixing/06-bass-lowend.md#mix-low-check" }
+          ]
+        },
+        {
+          "id": "mix-guitar",
+          "title": "ギター",
+          "items": [
+            { "id": "mix-gtr-role", "title": "ギターの役割を決める", "summary": "主役・リズム・飾りのどれかを決め、処理の方針を立てた", "ref": "mixing/07-guitars.md#mix-gtr-role" },
+            { "id": "mix-gtr-tone", "title": "音作りと EQ", "summary": "Amp / Cabinet と EQ で両端を切り、ボーカルの帯域を空けた", "ref": "mixing/07-guitars.md#mix-gtr-tone" },
+            { "id": "mix-gtr-double", "title": "ダブルトラッキング", "summary": "別テイクを左右に振り、タイミングが揃っている", "ref": "mixing/07-guitars.md#mix-gtr-double" }
+          ]
+        },
+        {
+          "id": "mix-density",
+          "title": "音数の整理",
+          "items": [
+            { "id": "mix-dense-arrange", "title": "アレンジで間引く", "summary": "同じ帯域・同じ役割の音をミュートで減らした", "ref": "mixing/08-synths-density.md#mix-dense-arrange" },
+            { "id": "mix-dense-eq", "title": "静的 EQ で帯域を割り当てる", "summary": "各パートの担当帯域を決め、重なる所を譲らせた", "ref": "mixing/08-synths-density.md#mix-dense-eq" },
+            { "id": "mix-dense-dynamic", "title": "ダイナミック EQ（DynamicEQ Pro）", "summary": "ボーカルが鳴っている瞬間だけ、バックの同じ帯域が下がる", "ref": "mixing/08-synths-density.md#mix-dense-dynamic" },
+            { "id": "mix-dense-stereo", "title": "パン・M/S で配置する", "summary": "センターを主役に空け、サイドに上物を置いた。低域はモノ", "ref": "mixing/08-synths-density.md#mix-dense-stereo" },
+            { "id": "mix-dense-ott", "title": "OTT 的マルチバンド処理", "summary": "必要なパートにだけ薄くかけ、ダイナミクスが死んでいない", "ref": "mixing/08-synths-density.md#mix-dense-ott" },
+            { "id": "mix-dense-transient", "title": "トランジェントで分離させる", "summary": "アタックの輪郭で、混んだ場面でも各音が聞き分けられる", "ref": "mixing/08-synths-density.md#mix-dense-transient" }
+          ]
+        },
+        {
+          "id": "mix-space",
+          "title": "空間系",
+          "items": [
+            { "id": "mix-space-returns", "title": "リターンを用意する", "summary": "ショート・ルーム・ロング・ディレイのリターンに EQ を入れた", "ref": "mixing/09-space.md#mix-space-returns" },
+            { "id": "mix-space-depth", "title": "前後の奥行きを決める", "summary": "主役は近く、他は送り量で奥へ。全センドを0にしても破綻しない", "ref": "mixing/09-space.md#mix-space-depth" },
+            { "id": "mix-space-delay", "title": "ディレイを設計する", "summary": "テンポ同期し、語尾以外でボーカルを濁らせていない", "ref": "mixing/09-space.md#mix-space-delay" }
+          ]
+        },
+        {
+          "id": "mix-automation",
+          "title": "オートメーション",
+          "items": [
+            { "id": "mix-auto-ride", "title": "ボーカルライド", "summary": "歌詞が最初から最後まで全部聞き取れる", "ref": "mixing/10-automation.md#mix-auto-ride" },
+            { "id": "mix-auto-sections", "title": "セクションの展開を作る", "summary": "サビ以外を引くなどで、各セクションに高低差がある", "ref": "mixing/10-automation.md#mix-auto-sections" },
+            { "id": "mix-auto-spot", "title": "瞬間の演出", "summary": "フィルやブレイクの演出をクリップ編集とオートメーションで入れた", "ref": "mixing/10-automation.md#mix-auto-spot" },
+            { "id": "mix-auto-pass", "title": "通しで確認する", "summary": "手を止めずに1曲通して聴き、気になる所を直した", "ref": "mixing/10-automation.md#mix-auto-pass" }
+          ]
+        },
+        {
+          "id": "mix-bus",
+          "title": "バスと書き出し",
+          "items": [
+            { "id": "mix-bus-groups", "title": "グループバスの処理", "summary": "各グループを Glue Compressor 等で薄くまとめた", "ref": "mixing/11-bus-2mix.md#mix-bus-groups" },
+            { "id": "mix-main-chain", "title": "Main に挿すものを確認する", "summary": "Main にはメーター類だけ。リミッターと補正プラグインは外した", "ref": "mixing/11-bus-2mix.md#mix-main-chain" },
+            { "id": "mix-export", "title": "2mix を書き出す", "summary": "32bit float・ノーマライズなし・余韻まで含めて書き出した", "ref": "mixing/11-bus-2mix.md#mix-export" }
+          ]
+        },
+        {
+          "id": "mix-final",
+          "title": "完成判定",
+          "items": [
+            { "id": "mix-check-mono", "title": "モノチェック", "summary": "モノでもボーカル・キック・スネア・ベースが崩れない", "ref": "mixing/12-checklist.md#mix-check-mono" },
+            { "id": "mix-check-reference", "title": "リファレンスと並べる", "summary": "音量を揃えて切り替えても、バランスで負けていない", "ref": "mixing/12-checklist.md#mix-check-reference" },
+            { "id": "mix-check-devices", "title": "別の再生環境で聴く", "summary": "スマホのスピーカーと普段のイヤホンで破綻がない", "ref": "mixing/12-checklist.md#mix-check-devices" },
+            { "id": "mix-check-nextday", "title": "翌日の耳で聴く", "summary": "一晩空けて通しで聴いても違和感がない", "ref": "mixing/12-checklist.md#mix-check-nextday" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "album-mix",
+      "title": "2. 全曲のミックスを揃える",
+      "scope": "album",
+      "description": "全曲の2mixが揃ったら、並べて聴いて差をミックスで直す。",
+      "stages": [
+        {
+          "id": "amix-review",
+          "title": "並べて比べる",
+          "items": [
+            { "id": "amix-lineup", "title": "全曲の2mixを1つのセットに並べる", "summary": "仮の曲順で並べ、LUFS Meter Pro で各曲を測った", "ref": "mixing/13-album-mix-review.md#amix-lineup" },
+            { "id": "amix-vocal", "title": "ボーカルの位置と音量感を揃える", "summary": "曲を切り替えても、ボーカルの距離感と大きさが揃っている", "ref": "mixing/13-album-mix-review.md#amix-vocal" },
+            { "id": "amix-tone", "title": "低域の量と明るさを揃える", "summary": "1曲だけ極端に低域が多い・暗い・明るい、がない", "ref": "mixing/13-album-mix-review.md#amix-tone" },
+            { "id": "amix-space", "title": "空間の統一感を確認する", "summary": "1曲だけ極端に深い・狭い、がない（意図した演出を除く）", "ref": "mixing/13-album-mix-review.md#amix-space" }
+          ]
+        },
+        {
+          "id": "amix-fix",
+          "title": "直して引き継ぐ",
+          "items": [
+            { "id": "amix-fix-back", "title": "差は各曲のミックスに戻って直す", "summary": "大きな差はマスタリングに持ち越さず、ミックスで直した", "ref": "mixing/13-album-mix-review.md#amix-fix-back" },
+            { "id": "amix-handoff", "title": "マスタリングに引き継ぐ", "summary": "全曲の2mixが同じ仕様で、ファイル名とメモが揃っている", "ref": "mixing/13-album-mix-review.md#amix-handoff" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "master-setup",
+      "title": "3. マスタリングの準備",
+      "scope": "album",
+      "description": "アルバム用のマスタリングセットを1つ作る。",
+      "stages": [
+        {
+          "id": "mst-setup",
+          "title": "セットを作る",
+          "items": [
+            { "id": "mst-accept", "title": "2mixの受け入れ確認", "summary": "全曲がピーク -6〜-3dBFS、リミッターなし、32bit float", "ref": "mastering/01-preparation.md#mst-accept" },
+            { "id": "mst-album-session", "title": "アルバムセットを作る", "summary": "1曲1トラックで曲順どおりに並べ、Main にはメーターだけ", "ref": "mastering/01-preparation.md#mst-album-session" },
+            { "id": "mst-reference-setup", "title": "リファレンスを設置する", "summary": "Ext. Out 直結で置き、書き出しに混ざらない", "ref": "mastering/01-preparation.md#mst-reference-setup" },
+            { "id": "amst-sequence", "title": "曲順を仮決めする", "summary": "曲順と、曲間をつなぐか空けるかの方針を決めた", "ref": "mastering/06-album.md#amst-sequence" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "master",
+      "title": "4. 各曲マスタリング",
+      "scope": "song",
+      "description": "アルバムセットの中で、1曲ずつチェーンを組む。",
+      "stages": [
+        {
+          "id": "mst-diagnose-stage",
+          "title": "診断",
+          "items": [
+            { "id": "mst-diagnose", "title": "処理前に診断する", "summary": "リファレンスと比べた差を書き出し、やることを決めた", "ref": "mastering/01-preparation.md#mst-diagnose" }
+          ]
+        },
+        {
+          "id": "mst-tone",
+          "title": "EQ とダイナミクス",
+          "items": [
+            { "id": "mst-eq", "title": "マスタリング EQ", "summary": "EQ Eight で ±2dB 以内の補正にとどめた", "ref": "mastering/02-eq-dynamics.md#mst-eq" },
+            { "id": "mst-dynamic-eq", "title": "ダイナミック EQ・共鳴の抑制（必要時）", "summary": "特定の瞬間だけ出る問題を DynamicEQ Pro / Dynamic De-Resonance で薄く抑えた", "ref": "mastering/02-eq-dynamics.md#mst-dynamic-eq" },
+            { "id": "mst-glue", "title": "Glue Compressor（任意）", "summary": "GR 1〜2dB でまとまりが良くなったと言い切れる", "ref": "mastering/02-eq-dynamics.md#mst-glue" },
+            { "id": "mst-multiband", "title": "Multiband Dynamics（必要時）", "summary": "特定帯域の暴れだけを 1〜3dB で抑えた", "ref": "mastering/02-eq-dynamics.md#mst-multiband" }
+          ]
+        },
+        {
+          "id": "mst-color",
+          "title": "質感と広がり",
+          "items": [
+            { "id": "mst-saturation", "title": "サチュレーション（任意）", "summary": "音量を揃えて比べ、密度が良くなった場合だけ残した", "ref": "mastering/03-saturation-stereo.md#mst-saturation" },
+            { "id": "mst-stereo", "title": "ステレオイメージ", "summary": "低域はモノで、StereoImager Pro の相関が持続的にマイナスにならない", "ref": "mastering/03-saturation-stereo.md#mst-stereo" }
+          ]
+        },
+        {
+          "id": "mst-loud",
+          "title": "ラウドネス",
+          "items": [
+            { "id": "mst-loudness-target", "title": "ラウドネスの目標を決める", "summary": "リファレンスの実測とアルバムの方針から、LUFS と True Peak の目標を決めた", "ref": "mastering/04-limiting-loudness.md#mst-loudness-target" },
+            { "id": "mst-clipper", "title": "Clipper Pro でピークを削る（任意）", "summary": "トランジェントのピークだけを 1〜3dB 削り、歪みが聞こえない", "ref": "mastering/04-limiting-loudness.md#mst-clipper" },
+            { "id": "mst-limiter", "title": "Limiter（True Peak モード）", "summary": "Ceiling を目標 TP に合わせ、パンチが残る範囲で目標 LUFS に届いた", "ref": "mastering/04-limiting-loudness.md#mst-limiter" },
+            { "id": "mst-loudness-compare", "title": "音量を揃えて処理前と比べる", "summary": "大きくなった以外に、悪くなった点がない", "ref": "mastering/04-limiting-loudness.md#mst-loudness-compare" }
+          ]
+        },
+        {
+          "id": "mst-verify",
+          "title": "確認",
+          "items": [
+            { "id": "mst-metering", "title": "メーターで数値を確認する", "summary": "LUFS-I・True Peak・LRA・相関が目標の範囲に入っている", "ref": "mastering/05-metering-reference.md#mst-metering" },
+            { "id": "mst-reference-compare", "title": "ラウドネスを揃えてリファレンスと比べる", "summary": "切り替えた瞬間に質が落ちたと感じない", "ref": "mastering/05-metering-reference.md#mst-reference-compare" },
+            { "id": "mst-final-listen", "title": "最終の通し確認", "summary": "曲頭から曲末まで、手を止めずに聴き切れた", "ref": "mastering/05-metering-reference.md#mst-final-listen" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "album-master",
+      "title": "5. アルバムの仕上げと入稿",
+      "scope": "album",
+      "description": "全曲を通して揃え、配信用に書き出す。",
+      "stages": [
+        {
+          "id": "amst-unify",
+          "title": "アルバムとして揃える",
+          "items": [
+            { "id": "amst-loudness", "title": "曲間のラウドネスを設計する", "summary": "通しで聴いて音量の上下が意図どおり。静かな曲は意図的に低い", "ref": "mastering/06-album.md#amst-loudness" },
+            { "id": "amst-tone", "title": "曲間のトーンを揃える", "summary": "曲が変わったときに低域・高域の量が急に変わらない", "ref": "mastering/06-album.md#amst-tone" },
+            { "id": "amst-transitions", "title": "曲頭・曲尾・曲間を整える", "summary": "曲頭の無音、フェード、余韻の切れ方が全曲で揃っている", "ref": "mastering/06-album.md#amst-transitions" },
+            { "id": "amst-album-listen", "title": "アルバムを通しで聴く", "summary": "1曲目から最後まで通して聴き、引っかかる所がない", "ref": "mastering/06-album.md#amst-album-listen" }
+          ]
+        },
+        {
+          "id": "amst-deliver",
+          "title": "書き出しと入稿",
+          "items": [
+            { "id": "amst-export", "title": "配信用に書き出す", "summary": "24bit WAV・No Dither・ノーマライズなしで、1曲ずつ書き出した", "ref": "mastering/07-export.md#amst-export" },
+            { "id": "amst-qc", "title": "書き出したファイルを検品する", "summary": "DAW の外で全編を聴き、LUFS Meter Pro で再測定して想定と一致", "ref": "mastering/07-export.md#amst-qc" },
+            { "id": "amst-delivery", "title": "入稿の準備をする", "summary": "ファイル名・曲順・曲名・クレジットをディストリビューターの要件に合わせた", "ref": "mastering/07-export.md#amst-delivery" },
+            { "id": "amst-archive", "title": "アーカイブする", "summary": "2mix・マスター・セット一式を保管した", "ref": "mastering/07-export.md#amst-archive" }
+          ]
+        }
+      ]
+    }
+  ]
+}

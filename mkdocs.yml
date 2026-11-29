@@ -24,14 +24,29 @@ plugins:
   - search:
       lang: ja
 
+hooks:
+  - hooks/validate_steps.py
+
 markdown_extensions:
   - tables
   - admonition
+  - attr_list
+  - md_in_html
+  - toc
+  - pymdownx.details
   - pymdownx.superfences
+
+extra_css:
+  - assets/tracker/tracker.css
+
+extra_javascript:
+  - assets/tracker/tracker.js
 
 nav:
   - ホーム: README.md
-  - ミキシング編:
+  - 進行管理: tracker.md
+  - 使用プラグイン: plugins.md
+  - ミキシング編（各曲）:
     - 00 ミックスとは何か: mixing/00-intro.md
     - 01 ヘッドホンミックス環境: mixing/01-environment.md
     - 02 準備とゲインステージング: mixing/02-preparation.md
@@ -44,13 +59,15 @@ nav:
     - 09 空間系設計: mixing/09-space.md
     - 10 オートメーションと仕上げ: mixing/10-automation.md
     - 11 バス処理と2mix書き出し: mixing/11-bus-2mix.md
-    - 12 チェックリスト: mixing/12-checklist.md
+    - 12 完成判定とトラブルシューティング: mixing/12-checklist.md
+    - 13 全曲のミックスを揃える: mixing/13-album-mix-review.md
   - マスタリング編:
     - 00 マスタリングとは何か: mastering/00-intro.md
-    - 01 準備と受け入れ基準: mastering/01-preparation.md
+    - 01 準備とアルバムセット: mastering/01-preparation.md
     - 02 EQとダイナミクス: mastering/02-eq-dynamics.md
     - 03 サチュレーションとステレオイメージ: mastering/03-saturation-stereo.md
     - 04 リミッティングとラウドネス: mastering/04-limiting-loudness.md
     - 05 メータリングとリファレンス比較: mastering/05-metering-reference.md
-    - 06 書き出し仕様: mastering/06-export.md
-    - 07 チェックリスト: mastering/07-checklist.md
+    - 06 アルバムとしてまとめる: mastering/06-album.md
+    - 07 書き出しと配信入稿: mastering/07-export.md
+    - 08 チェックリスト: mastering/08-checklist.md

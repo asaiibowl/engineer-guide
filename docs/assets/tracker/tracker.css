@@ -1,0 +1,425 @@
+/* EP 進行管理チェックリスト — Material の CSS 変数でライト/ダーク両対応 */
+#tracker-app {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+#tracker-app *,
+.tracker-dialog * {
+  box-sizing: border-box;
+}
+
+.tracker-section {
+  margin: 1.2rem 0;
+  padding: 0.8rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.3rem;
+}
+
+.tracker-section > h2 {
+  margin-top: 0;
+}
+
+.tracker-muted {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.8em;
+}
+
+.tracker-warn {
+  margin: 0.6rem 0;
+  padding: 0.5rem 0.7rem;
+  border-left: 0.2rem solid var(--md-accent-fg-color);
+  background: var(--md-default-fg-color--lightest);
+  font-size: 0.85em;
+}
+
+.tracker-storage-warning {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--md-accent-fg-color);
+  font-size: 0.8em;
+}
+
+.tracker-storage-warning[hidden] {
+  display: none;
+}
+
+.tracker-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  margin: 0.4rem 0;
+}
+
+.tracker-row > input[type="text"],
+.tracker-row > select {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+
+.tracker-label {
+  font-weight: 700;
+  font-size: 0.85em;
+}
+
+#tracker-app input[type="text"],
+#tracker-app select,
+#tracker-app textarea {
+  padding: 0.35rem 0.5rem;
+  color: var(--md-default-fg-color);
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--light);
+  border-radius: 0.2rem;
+  font: inherit;
+  max-width: 100%;
+}
+
+#tracker-app textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+.tracker-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.tracker-btn {
+  padding: 0.3rem 0.7rem;
+  color: var(--md-default-fg-color);
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--light);
+  border-radius: 0.2rem;
+  font: inherit;
+  font-size: 0.85em;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.tracker-btn:hover:not(:disabled),
+.tracker-btn:focus-visible {
+  border-color: var(--md-accent-fg-color);
+  color: var(--md-accent-fg-color);
+}
+
+.tracker-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.tracker-btn-primary {
+  background: var(--md-primary-fg-color);
+  border-color: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+}
+
+.tracker-btn-primary:hover:not(:disabled),
+.tracker-btn-primary:focus-visible {
+  color: var(--md-primary-bg-color);
+  opacity: 0.85;
+}
+
+.tracker-btn-danger {
+  color: #c62828;
+}
+
+[data-md-color-scheme="slate"] .tracker-btn-danger {
+  color: #ef9a9a;
+}
+
+.tracker-link {
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  color: var(--md-accent-fg-color);
+  cursor: pointer;
+  text-align: left;
+  text-decoration: underline;
+}
+
+/* 曲リスト */
+.tracker-songlist,
+.tracker-items,
+.tracker-albumphases {
+  list-style: none;
+  margin: 0.4rem 0;
+  padding: 0;
+}
+
+.tracker-songitem {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.tracker-songname {
+  flex: 1 1 8rem;
+  min-width: 0;
+}
+
+/* 進捗バー */
+.tracker-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.tracker-bar {
+  flex: 1 1 auto;
+  min-width: 2rem;
+  height: 0.6rem;
+  overflow: hidden;
+  background: var(--md-default-fg-color--lightest);
+  border-radius: 0.3rem;
+}
+
+.tracker-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--md-primary-fg-color);
+}
+
+.tracker-pct {
+  flex: 0 0 auto;
+  min-width: 2.6em;
+  text-align: right;
+  font-size: 0.8em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tracker-overall {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.8rem;
+  align-items: center;
+  margin: 0.5rem 0;
+}
+
+.tracker-overall .tracker-progress {
+  flex: 1 1 10rem;
+}
+
+/* 概要表: 横スクロールさせない */
+.tracker-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  display: table !important;
+}
+
+.tracker-table th,
+.tracker-table td {
+  padding: 0.35rem 0.3rem !important;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.tracker-table th:first-child {
+  width: 34%;
+}
+
+.tracker-cell {
+  display: block;
+  width: 100%;
+  padding: 0.2rem;
+  color: inherit;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 0.2rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.tracker-cell:hover,
+.tracker-cell:focus-visible {
+  border-color: var(--md-accent-fg-color);
+}
+
+.tracker-albumphases li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.4rem;
+  align-items: center;
+  padding: 0.25rem 0;
+}
+
+/* フェーズタブ */
+.tracker-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0.4rem 0;
+}
+
+.tracker-tab {
+  padding: 0.3rem 0.6rem;
+  color: var(--md-default-fg-color);
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--light);
+  border-radius: 1rem;
+  font: inherit;
+  font-size: 0.8em;
+  cursor: pointer;
+}
+
+.tracker-tab[aria-pressed="true"] {
+  color: var(--md-primary-bg-color);
+  background: var(--md-primary-fg-color);
+  border-color: var(--md-primary-fg-color);
+}
+
+/* ステージ */
+.tracker-stage {
+  margin: 0.5rem 0;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.2rem;
+}
+
+.tracker-stage > summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tracker-stage-count {
+  color: var(--md-default-fg-color--light);
+  font-weight: 400;
+  font-size: 0.85em;
+}
+
+.tracker-item {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 0.4rem 0.6rem;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.tracker-item-main {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.tracker-item-main input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.2rem;
+  accent-color: var(--md-primary-fg-color);
+}
+
+.tracker-item-text {
+  min-width: 0;
+}
+
+.tracker-item-title {
+  cursor: pointer;
+}
+
+.tracker-item-summary {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.78em;
+}
+
+.tracker-item > .tracker-btn {
+  flex: 0 0 auto;
+}
+
+.tracker-notes {
+  margin-top: 0.8rem;
+}
+
+/* ダイアログ */
+.tracker-dialog {
+  width: min(42rem, calc(100vw - 1.5rem));
+  max-height: calc(100vh - 2rem);
+  padding: 0;
+  color: var(--md-default-fg-color);
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--light);
+  border-radius: 0.3rem;
+  overflow: auto;
+  /* dialog は body 直下（Material の body は 0.5rem）なので本文と同じ 0.8rem を明示する */
+  font-size: 0.8rem;
+}
+
+.tracker-dialog-inner {
+  padding: 0.8rem;
+}
+
+.tracker-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.tracker-dialog-head {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.tracker-dialog-head h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.tracker-dialog-body {
+  margin: 0.6rem 0;
+  overflow-wrap: anywhere;
+}
+
+.tracker-article img,
+.tracker-article video {
+  max-width: 100%;
+  height: auto;
+}
+
+.tracker-article table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.tracker-article pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.tracker-dialog-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: flex-end;
+}
+
+@media (max-width: 30em) {
+  .tracker-section {
+    padding: 0.5rem;
+  }
+
+  .tracker-albumphases li {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tracker-notice {
+  margin: 0.4rem 0;
+  font-size: 0.7rem;
+  color: var(--md-default-fg-color--light);
+}
