@@ -258,7 +258,8 @@
       flush();
       var y = window.scrollY;
       root.textContent = '';
-      root.append(renderStorageWarning(), renderLoadWarning(), renderAlbumBar());
+      // append(null) は "null" という文字を挿入してしまうので除外する
+      root.append.apply(root, [renderStorageWarning(), renderLoadWarning(), renderAlbumBar()].filter(Boolean));
       var album = activeAlbum();
       if (album) {
         root.append(renderSongs(album), renderOverview(album), renderChecklist(album));
